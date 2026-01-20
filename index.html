@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Premium One-Page Template — Nova Studio</title>
+    <meta name="description" content="High-end one-page website template for Figma & web rebuilds." />
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --accent1: #2563eb;
+            --accent2: #0f766e;
+            --accent3: #64748b;
+            --accent4: #22c55e;
+            --bg: #020617;
+            --panel: #0b1220;
+            --muted: #94a3b8;
+            --text: #f1f5f9;
+            --radius: 24px;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            margin: 0;
+            font-family: Inter, system-ui;
+            background:
+                radial-gradient(900px 900px at 15% 20%, rgba(37, 99, 235, .12), transparent),
+                radial-gradient(1000px 1000px at 85% 10%, rgba(15, 118, 110, .10), transparent),
+                radial-gradient(800px 800px at 50% 60%, rgba(100, 116, 139, .08), transparent),
+                #020617;
+            color: var(--text);
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* floating blobs */
+        body::before,
+        body::after {
+            content: '';
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: .15;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::before {
+            width: 520px;
+            height: 520px;
+            background: linear-gradient(135deg, var(--accent1), var(--accent3));
+            top: -200px;
+            right: -200px;
+            animation: float1 22s ease-in-out infinite;
+        }
+
+        body::after {
+            width: 620px;
+            height: 620px;
+            background: linear-gradient(135deg, var(--accent2), var(--accent4));
+            bottom: -260px;
+            left: -260px;
+            animation: float2 26s ease-in-out infinite;
+        }
+
+        @keyframes float1 {
+            50% {
+                transform: translate(120px, 140px) scale(1.15)
+            }
+        }
+
+        @keyframes float2 {
+            50% {
+                transform: translate(-140px, -120px) scale(1.2)
+            }
+        }
+
+        nav {
+            position: fixed;
+            inset: 0 0 auto 0;
+            padding: 16px 6vw;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(14px);
+            background: rgba(2, 6, 23, .65);
+            z-index: 50;
+        }
+
+        nav a {
+            color: var(--muted);
+            margin-left: 26px;
+            text-decoration: none;
+            font-weight: 600;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent1), var(--accent2));
+            transition: .35s;
+        }
+
+        nav a:hover::after {
+            width: 100%
+        }
+
+        section {
+            padding: 120px 6vw;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            padding: 160px 6vw 100px;
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 6vw, 70px);
+            line-height: 1.05;
+            margin-bottom: 16px;
+        }
+
+        .hero p {
+            color: var(--text);
+            max-width: 560px;
+            line-height: 1.6;
+            margin-bottom: 16px;
+            font-size: 18px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 18px;
+            margin-top: 32px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 34px;
+            border-radius: 999px;
+            font-weight: 800;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+            transition: .4s;
+            display: inline-block;
+        }
+
+        .btn.primary {
+            background: linear-gradient(90deg, var(--accent1), var(--accent2));
+            color: #fff;
+            box-shadow: 0 18px 60px rgba(37, 99, 235, .25);
+        }
+
+        .btn.ghost {
+            color: var(--text);
+            border: 1px solid rgba(255, 255, 255, .15);
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, .3), transparent);
+            transform: translateX(-120%);
+            transition: .6s;
+        }
+
+        .btn:hover::after {
+            transform: translateX(120%)
+        }
+
+        .btn:hover {
+            transform: translateY(-4px) scale(1.03)
+        }
+
+        .hero-visual {
+            height: 520px;
+            border-radius: 36px;
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .01)),
+                radial-gradient(300px 300px at 70% 30%, rgba(37, 99, 235, .25), transparent),
+                radial-gradient(300px 300px at 30% 70%, rgba(15, 118, 110, .25), transparent);
+            box-shadow: 0 80px 220px rgba(0, 0, 0, .85);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px
+        }
+
+        .section-title h2 {
+            font-size: clamp(28px, 5vw, 44px)
+        }
+
+        .section-title p {
+            color: var(--muted);
+            font-size: 18px;
+        }
+
+        /* cards */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 38px
+        }
+
+        .card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .01));
+            border-radius: 32px;
+            padding: 48px 40px;
+            position: relative;
+            overflow: hidden;
+            transition: .55s cubic-bezier(.2, .8, .2, 1);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(600px 300px at 0% 0%, rgba(37, 99, 235, .35), transparent 60%);
+            opacity: 0;
+            transition: .55s;
+        }
+
+        .card:hover::before {
+            opacity: 1
+        }
+
+        .card:hover {
+            transform: translateY(-18px) scale(1.04);
+            box-shadow: 0 90px 240px rgba(0, 0, 0, .85);
+        }
+
+        .card h3 {
+            margin-top: 8px;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .icon {
+            font-size: 42px;
+            margin-bottom: 24px
+        }
+
+        /* CONTACT */
+        .contact {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 60px;
+        }
+
+        .contact-box {
+            background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .01));
+            border-radius: 36px;
+            padding: 54px;
+            transition: .45s;
+        }
+
+        .contact-box:hover {
+            transform: translateY(-14px);
+            box-shadow: 0 70px 220px rgba(0, 0, 0, .85);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .emoji {
+            font-size: 22px
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: 16px;
+            border: none;
+            background: #0d131b;
+            color: #fff;
+            margin-bottom: 16px;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, .35), 0 20px 60px rgba(37, 99, 235, .25);
+            transform: translateY(-2px);
+        }
+
+        footer {
+            padding: 70px 6vw;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        @media(max-width:1000px) {
+            .hero {
+                grid-template-columns: 1fr
+            }
+
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            .contact {
+                grid-template-columns: 1fr
+            }
+
+            .hero-visual {
+                height: 340px
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <strong>NOVA STUDIO</strong>
+        <div>
+            <a href="#services">Services</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div>
+            <h1>
+                Conversion-focused websites<br>
+                for growing businesses
+            </h1>
+
+            <p>
+                We design premium one-page websites that build trust, convert visitors
+                and can be rebuilt easily in any framework or CMS.
+            </p>
+
+            <p style="color:var(--muted);max-width:520px">
+                Perfect for agencies, freelancers and startups who want
+                a proven layout instead of guessing.
+            </p>
+
+            <div class="actions">
+                <a class="btn primary" href="#contact">Request demo</a>
+                <a class="btn ghost" href="#services">See features</a>
+                <a class="btn ghost" href="#">Buy template</a>
+            </div>
+        </div>
+
+        <div class="hero-visual"></div>
+    </section>
+
+    <section>
+        <div class="section-title">
+            <h2>Why businesses choose this template</h2>
+            <p>Designed for clarity, trust and conversion</p>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <div class="icon">📈</div>
+                <h3>Built for conversion</h3>
+                <p>
+                    Clear hierarchy, strong CTAs and proven section order
+                    guide users to action.
+                </p>
+                <a class="btn ghost" href="#" style="margin-top:16px">Learn more</a>
+            </div>
+
+            <div class="card">
+                <div class="icon">🧩</div>
+                <h3>Easy to rebuild</h3>
+                <p>
+                    Perfect base for Webflow, WordPress, React or static sites.
+                </p>
+                <a class="btn ghost" href="#" style="margin-top:16px">View structure</a>
+            </div>
+
+            <div class="card">
+                <div class="icon">🎯</div>
+                <h3>Client-ready layout</h3>
+                <p>
+                    Looks professional for agencies, consultants and service businesses.
+                </p>
+                <a class="btn ghost" href="#" style="margin-top:16px">Use cases</a>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-title">
+            <h2>How it works</h2>
+            <p>A simple process your clients understand instantly</p>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <h3>1. Choose the template</h3>
+                <p>Select the layout and adapt it to your brand.</p>
+            </div>
+
+            <div class="card">
+                <h3>2. Customize content</h3>
+                <p>Replace text, images and colors in Figma or code.</p>
+            </div>
+
+            <div class="card">
+                <h3>3. Launch & convert</h3>
+                <p>Deploy fast with a professional, conversion-ready site.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="section-title">
+            <h2>What's included</h2>
+            <p>Everything you need to rebuild this design in Figma or code.</p>
+        </div>
+        <div class="grid">
+            <div class="card">
+                <div class="icon">🎨</div>
+                <h3>Design System</h3>
+                <p>Colors, gradients, typography and spacing fully defined.</p>
+            </div>
+            <div class="card">
+                <div class="icon">📐</div>
+                <h3>Responsive Layout</h3>
+                <p>Desktop, tablet and mobile structure prepared.</p>
+            </div>
+            <div class="card">
+                <div class="icon">⚡</div>
+                <h3>Premium Effects</h3>
+                <p>Hover states, depth, motion and visual hierarchy.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="section-title">
+            <h2>Contact & Location</h2>
+            <p>Designed as a strong trust & conversion section.</p>
+        </div>
+
+        <div class="contact">
+            <div class="contact-box">
+                <h3>Nova Studio</h3>
+                <div class="contact-item"><span class="emoji">📍</span>Berlin, Germany</div>
+                <div class="contact-item"><span class="emoji">📞</span>+49 152 345 6789</div>
+                <div class="contact-item"><span class="emoji">✉️</span>hello@novastudio.com</div>
+
+                <p style="color:var(--muted);margin-top:20px">
+                    Available for agencies, freelancers and direct clients.
+                    Commercial usage allowed.
+                </p>
+
+                <div class="actions" style="margin-top:24px">
+                    <a class="btn primary" href="#">Buy now</a>
+                    <a class="btn ghost" href="#">License details</a>
+                </div>
+            </div>
+
+            <div class="contact-box">
+                <h3>Send a message</h3>
+                <input placeholder="Your name">
+                <input placeholder="Email address">
+                <textarea rows="4" placeholder="Your message"></textarea>
+                <a class="btn primary" style="display:block;text-align:center">Send message</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 Nova Studio — Premium Website Template
+    </footer>
+
+</body>
+
+</html>
